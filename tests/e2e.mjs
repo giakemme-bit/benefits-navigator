@@ -39,7 +39,7 @@ assert.ok(!titles.some((t) => t.includes('с детства')));
 assert.ok(await page.getByText('Суммы и порядок сверяются с официальными источниками').isVisible());
 await tap(page.getByRole('link', { name: /Как получить: Санаторно-курортное лечение/ }));
 await page.getByRole('heading', { name: 'Как получить санаторно-курортное лечение' }).waitFor();
-assert.equal(await page.locator('.step-card').count(), 4);
+assert.equal(await page.locator('.step-card').count(), 6);
 // Focus moved to the new screen's heading.
 assert.equal(await page.evaluate(() => document.activeElement.tagName), 'H1');
 const more = page.getByText('Подробно: как подать на eGov.kz');
@@ -92,7 +92,7 @@ assert.equal(await page.locator('.terms dt').first().innerText(), 'МӘЖ');
 assert.equal(await page.locator('.terms dd').first().innerText(), 'мемлекеттік әлеуметтік жәрдемақы');
 await page.getByRole('link', { name: /Қалай алуға болады: Санаторий-курорттық емдеу/ }).tap();
 await page.getByRole('heading', { name: 'Санаторий-курорттық емдеуді қалай алуға болады' }).waitFor();
-assert.equal(await page.locator('.step-card').count(), 4);
+assert.equal(await page.locator('.step-card').count(), 6);
 await page.getByRole('link', { name: /Артқа/ }).tap();
 await page.getByRole('heading', { name: 'Сізге тиесілі' }).waitFor();
 await page.getByRole('button', { name: 'Русский' }).tap();
